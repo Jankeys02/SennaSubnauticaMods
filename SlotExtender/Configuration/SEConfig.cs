@@ -74,16 +74,55 @@ namespace SlotExtender.Configuration
             new ConfigData("Hotkeys", SECTIONKEYS_HOTKEYS[10], InputHelper.GetKeyCodeAsInputName(KeyCode.P))
         };
 
+        internal static void SyncFromOptions(SEOptions options)
+        {
+            string[] colorNames = { "White", "Red", "Green", "Blue", "Yellow", "Cyan", "Magenta" };
+
+            Section_Settings["MaxSlots"] = ((int)options.MaxSlots).ToString();
+            Section_Settings["TextColor"] = colorNames[Mathf.Clamp(options.TextColor, 0, colorNames.Length - 1)];
+            Section_Settings["SeamothStorageSlotsOffset"] = ((int)options.SeamothStorageSlotsOffset).ToString();
+            Section_Settings["SlotLayout"] = options.SlotLayout == 0 ? "Grid" : "Circle";
+
+            SyncKeybind("Upgrade", options.Upgrade);
+            SyncKeybind("Storage", options.Storage);
+            SyncKeybind("Slot_6", options.Slot_6);
+            SyncKeybind("Slot_7", options.Slot_7);
+            SyncKeybind("Slot_8", options.Slot_8);
+            SyncKeybind("Slot_9", options.Slot_9);
+            SyncKeybind("Slot_10", options.Slot_10);
+            SyncKeybind("Slot_11", options.Slot_11);
+            SyncKeybind("Slot_12", options.Slot_12);
+            SyncKeybind("SeamothArmLeft", options.SeamothArmLeft);
+            SyncKeybind("SeamothArmRight", options.SeamothArmRight);
+
+            int.TryParse(Section_Settings["MaxSlots"], out int maxslots);
+            MAXSLOTS = maxslots < 5 || maxslots > 12 ? 12 : maxslots;
+            EXTRASLOTS = MAXSLOTS - 4;
+        }
+
+        private static void SyncKeybind(string key, KeyCode code)
+        {
+            if (code != KeyCode.None)
+                Section_Hotkeys[key] = InputHelper.GetKeyCodeAsInputName(code);
+        }
+
+        private static string GetBindingDisplayName(string rawBinding)
+        {
+            if (string.IsNullOrEmpty(rawBinding)) return rawBinding;
+            int slash = rawBinding.LastIndexOf('/');
+            return slash >= 0 ? rawBinding.Substring(slash + 1) : rawBinding;
+        }
+
         internal static void SLOTKEYBINDINGS_Update()
         {
             SLOTKEYBINDINGS.Clear();
             SLOTKEYSLIST.Clear();
 
-            SLOTKEYBINDINGS.Add(SlotConfigID.Slot_1, GameInput.GetBinding(GameInput.Device.Keyboard, GameInput.Button.Slot1, GameInput.BindingSet.Primary));
-            SLOTKEYBINDINGS.Add(SlotConfigID.Slot_2, GameInput.GetBinding(GameInput.Device.Keyboard, GameInput.Button.Slot2, GameInput.BindingSet.Primary));
-            SLOTKEYBINDINGS.Add(SlotConfigID.Slot_3, GameInput.GetBinding(GameInput.Device.Keyboard, GameInput.Button.Slot3, GameInput.BindingSet.Primary));
-            SLOTKEYBINDINGS.Add(SlotConfigID.Slot_4, GameInput.GetBinding(GameInput.Device.Keyboard, GameInput.Button.Slot4, GameInput.BindingSet.Primary));
-            SLOTKEYBINDINGS.Add(SlotConfigID.Slot_5, GameInput.GetBinding(GameInput.Device.Keyboard, GameInput.Button.Slot5, GameInput.BindingSet.Primary));
+            SLOTKEYBINDINGS.Add(SlotConfigID.Slot_1, GetBindingDisplayName(GameInput.GetBinding(GameInput.Device.Keyboard, GameInput.Button.Slot1, GameInput.BindingSet.Primary)));
+            SLOTKEYBINDINGS.Add(SlotConfigID.Slot_2, GetBindingDisplayName(GameInput.GetBinding(GameInput.Device.Keyboard, GameInput.Button.Slot2, GameInput.BindingSet.Primary)));
+            SLOTKEYBINDINGS.Add(SlotConfigID.Slot_3, GetBindingDisplayName(GameInput.GetBinding(GameInput.Device.Keyboard, GameInput.Button.Slot3, GameInput.BindingSet.Primary)));
+            SLOTKEYBINDINGS.Add(SlotConfigID.Slot_4, GetBindingDisplayName(GameInput.GetBinding(GameInput.Device.Keyboard, GameInput.Button.Slot4, GameInput.BindingSet.Primary)));
+            SLOTKEYBINDINGS.Add(SlotConfigID.Slot_5, GetBindingDisplayName(GameInput.GetBinding(GameInput.Device.Keyboard, GameInput.Button.Slot5, GameInput.BindingSet.Primary)));
             SLOTKEYBINDINGS.Add(SlotConfigID.Slot_6, Section_Hotkeys[SlotConfigID.Slot_6.ToString()]);
             SLOTKEYBINDINGS.Add(SlotConfigID.Slot_7, Section_Hotkeys[SlotConfigID.Slot_7.ToString()]);
             SLOTKEYBINDINGS.Add(SlotConfigID.Slot_8, Section_Hotkeys[SlotConfigID.Slot_8.ToString()]);

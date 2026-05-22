@@ -33,6 +33,7 @@ namespace SlotExtender
             BepinLogger.LogInfo("Awake");
 
             SEConfig.Load();
+            SEConfig.SyncFromOptions(Options);
             SlotHelper.InitSlotIDs();
             SlotHelper.ExpandSlotMapping();
 

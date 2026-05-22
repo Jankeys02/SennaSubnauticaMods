@@ -60,6 +60,7 @@
     <Compile Include="Patches\Equipment_Patch.cs" />
     <Compile Include="Patches\Exosuit_Patch.cs" />
     <Compile Include="Patches\Seamoth_Patch.cs" />
+    <Compile Include="Patches\SEOptions_Patch.cs" />
     <Compile Include="SlotExtenderControl.cs" />
     <Compile Include="SlotExtender.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
